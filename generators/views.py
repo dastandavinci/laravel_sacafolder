@@ -1,4 +1,8 @@
-from ..utils.pluralizer import singularize
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
+from utils.pluralizer import singularize
 
 def _build_columns(fields, singular):
     headers = []
@@ -27,6 +31,7 @@ def _build_columns(fields, singular):
 
 def generate_index_view(model: str, table: str, fields) -> str:
     singular = singularize(table)
+    model_lower = model.lower()
     headers_html, columns_html = _build_columns(fields, singular)
     
     template = """@extends('layouts.app')
@@ -47,7 +52,7 @@ def generate_index_view(model: str, table: str, fields) -> str:
     <div class="card">
         <div class="card-body p-0">
             @if(${table}->isEmpty())
-                <p class="text-center py-4 text-muted">No {model.lower()}s found.</p>
+                <p class="text-center py-4 text-muted">No {model_lower}s found.</p>
             @else
                 <table class="table mb-0">
                     <thead>
@@ -83,6 +88,7 @@ def generate_index_view(model: str, table: str, fields) -> str:
 """
     return template.format(
         model=model,
+        model_lower=model_lower,
         table=table,
         singular=singular,
         headers_html=headers_html,

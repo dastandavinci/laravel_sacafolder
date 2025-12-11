@@ -1,4 +1,8 @@
-from ..utils.pluralizer import pluralize
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
+from utils.pluralizer import pluralize
 
 def generate_migration(table: str, fields: dict, soft_deletes: bool) -> str:
     lines = ["            $table->id();"]

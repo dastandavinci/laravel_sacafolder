@@ -1,20 +1,24 @@
 #!/usr/bin/env python3
 import argparse
+import sys
 from pathlib import Path
 
-from .config import PROJECT_ROOT, MIGRATION_TIMESTAMP
-from .utils.ui import ask_yes_no, print_header
-from .parsers.field_parser import get_fields_interactive
-from .parsers.import_parser import import_from_file
-from .generators.migration import generate_migration
-from .generators.model import generate_model
-from .generators.controller import generate_controller
-from .generators.factory import generate_factory
-from .generators.seeder import generate_seeder
-from .generators.test import generate_test
-from .generators.views import generate_index_view, generate_create_view
-from .utils.validators import generate_validation_rules
-from .utils.pluralizer import pluralize
+# Add parent directory to path for imports
+sys.path.insert(0, str(Path(__file__).parent))
+
+from config import PROJECT_ROOT, MIGRATION_TIMESTAMP
+from utils.ui import ask_yes_no, print_header
+from parsers.field_parser import get_fields_interactive
+from parsers.import_parser import import_from_file
+from generators.migration import generate_migration
+from generators.model import generate_model
+from generators.controller import generate_controller
+from generators.factory import generate_factory
+from generators.seeder import generate_seeder
+from generators.test import generate_test
+from generators.views import generate_index_view, generate_create_view
+from utils.validators import generate_validation_rules
+from utils.pluralizer import pluralize
 
 
 def main():

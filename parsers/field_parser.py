@@ -1,4 +1,8 @@
-from ..utils.ui import ask_yes_no
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent.parent))
+
+from utils.ui import ask_yes_no
 
 def parse_field(line: str):
     parts = [p.strip() for p in line.split(":")]

@@ -1,0 +1,16 @@
+@extends('layouts.app')
+
+@section('title', 'Create {model}')
+
+@section('content')
+<div class="container py-4">
+    <h1>Create {model}</h1>
+
+    <form action="{{{{ route('{table}.store') }}}}" method="POST">
+        @csrf
+{form_body}
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a href="{{{{ route('{table}.index') }}}}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+@endsection

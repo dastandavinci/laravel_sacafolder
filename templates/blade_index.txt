@@ -1,0 +1,51 @@
+@extends('layouts.app')
+
+@section('title', '{model}s')
+
+@section('content')
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>{model}s</h1>
+        <a href="{{{{ route('{table}.create') }}}}" class="btn btn-primary">Add New</a>
+    </div>
+
+    @if(session('success'))
+        <div class="alert alert-success">{{{{ session('success') }}}}</div>
+    @endif
+
+    <div class="card">
+        <div class="card-body p-0">
+            @if(${table}->isEmpty())
+                <p class="text-center py-4 text-muted">No {model.lower()}s found.</p>
+            @else
+                <table class="table mb-0">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+{headers_html}
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach(${table} as ${singular})
+                        <tr>
+                            <td>{{{{ ${singular}->id }}}}</td>
+{columns_html}
+                            <td>
+                                <a href="{{{{ route('{table}.show', ${singular}) }}}}" class="btn btn-sm btn-outline-info">View</a>
+                                <a href="{{{{ route('{table}.edit', ${singular}) }}}}" class="btn btn-sm btn-outline-warning">Edit</a>
+                                <form action="{{{{ route('{table}.destroy', ${singular}) }}}}" method="POST" style="display:inline;">
+                                    @csrf @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-outline-danger"
+                                            onclick="return confirm('Delete this?')">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            @endif
+        </div>
+    </div>
+</div>
+@endsection
